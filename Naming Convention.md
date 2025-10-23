@@ -161,17 +161,6 @@ Existing repositories do not need to be renamed immediately, but should be updat
 ❌ **CamelCase**: `longitudinalModel`, `EmotionGraphsTask_Process`  
 ✅ **Correct**: `longitudinal_model`, `emotion_graphs_task_process`
 
-## Quick Reference
-
-| Type | Format | Example |
-|------|--------|---------|
-| Task Battery | `<project>_task_battery` | `relmed_task_battery` |
-| Pilot Task | `<project>_<task>_pilot<n>` | `relmed_vigour_task_pilot1` |
-| Analysis | `<project>_analysis_<modality>` | `relmed_analysis_eeg` |
-| Standalone Task | `<task_name>` | `face_morphing` |
-| Ethics | `<project>_ethics` | `relmed_ethics` |
-| Demo | `<project>_demo` | `pradam_demo` |
-
 ## Naming Decision Tree
 
 Use this flowchart to determine the correct name for your repository:
@@ -231,6 +220,17 @@ FINAL CHECKS:
 
 ✅ You're ready to create your repo!
 ```
+
+## Quick Reference
+
+| Type | Format | Example |
+|------|--------|---------|
+| Task Battery | `<project>_task_battery` | `relmed_task_battery` |
+| Pilot Task | `<project>_<task>_pilot<n>` | `relmed_vigour_task_pilot1` |
+| Analysis | `<project>_analysis_<modality>` | `relmed_analysis_eeg` |
+| Standalone Task | `<task_name>` | `face_morphing` |
+| Ethics | `<project>_ethics` | `relmed_ethics` |
+| Demo | `<project>_demo` | `pradam_demo` |
 
 ## Quick Checklist
 
