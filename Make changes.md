@@ -33,7 +33,206 @@ Development with GitHub seems intuitive: you just make changes to files, commit 
 
 One thing I realized from taking the approach above was that sometimes a change can be just one line or even one word. Do we really bother to create a branch and PR, and even bump up the version just for that?
 
-(To be continued...)
+**The answer: It depends on the impact, not the size.**
+
+## Decision Framework
+
+Use this flowchart to decide your approach:
+
+### Ask yourself: "Does this change affect users or collaborators?"
+
+**YES** → Use the full workflow (issue → branch → PR)
+- Bug fixes that affect functionality
+- New features, even small ones
+- Changes to APIs or interfaces
+- Performance improvements
+- Breaking changes
+
+**NO** → Consider a simplified approach
+- Fixing typos in documentation
+- Updating comments
+- Formatting/style changes that don't affect behavior
+- Internal refactoring with no external impact
+
+## Workflow Options
+
+### Option 1: Full Workflow (Recommended for Most Changes)
+```
+Issue (#123) → Branch (feature/fix-scoring) → Commits → PR → Merge → Release
+```
+**When to use**: Any user-facing change, bug fixes, new features
+
+**Example**:
+```bash
+# Even for a one-line fix
+git checkout -b fix/correct-typo-in-calculation
+git commit -m "fix: correct division by zero in scoring"
+# Open PR, get review, merge
+# Result: Patch release (0.3.0 → 0.3.1)
+```
+
+### Option 2: Direct Commit to Main (Use Sparingly)
+```
+Quick fix → Commit directly → No PR
+```
+**When to use**: Documentation typos, README updates, comment fixes
+
+**Requirements**:
+- Must have permission to push to main (limited team members)
+- Change must be trivial and non-functional
+- Still use conventional commit format
+
+**Example**:
+```bash
+git checkout main
+git pull
+git commit -m "docs: fix typo in README"
+git push
+# Result: No release (docs commits don't trigger releases)
+```
+
+### Option 3: Hotfix Workflow (Urgent Issues)
+```
+Critical Bug → Hotfix Branch → Fast-track PR → Merge → Immediate Release
+```
+**When to use**: Production bugs, security issues, critical failures
+
+**Process**:
+1. Create hotfix branch from main: `git checkout -b hotfix/critical-bug`
+2. Make minimal fix
+3. Use `fix:` or `fix!:` commit message depending on severity
+4. Open PR with "HOTFIX" label
+5. Request immediate review
+6. Merge and deploy
+
+**Example**:
+```bash
+git checkout -b hotfix/data-loss-bug
+git commit -m "fix!: prevent data loss in save function"
+# Emergency PR review and merge
+# Result: Major or patch release depending on breaking nature
+```
+
+## Practical Guidelines
+
+### Size Doesn't Equal Impact
+
+❌ **Don't skip the workflow for:**
+```javascript
+// One-line change, but affects users
+- return score * 100;  // This was wrong
++ return score / 100;  // This is correct
+```
+**Why**: This is a bug fix that affects behavior → Use full workflow
+
+✅ **Can skip PR for:**
+```javascript
+// Fixing a typo in a comment
+- // Calcualte the score
++ // Calculate the score
+```
+**Why**: No functional impact → Direct commit acceptable (if you have permissions)
+
+### When in Doubt, Use the Full Workflow
+
+The overhead of creating a PR is minimal, and benefits include:
+- Code review catches issues
+- Creates discussion thread
+- Maintains audit trail
+- Trains semantic-release habits
+
+## Batching Small Changes
+
+If you have multiple small changes (e.g., several typos, multiple documentation updates), consider:
+
+1. **Batch them in one PR**:
+```bash
+git checkout -b docs/cleanup-documentation
+git commit -m "fix typo in README"
+git commit -m "update installation guide"
+git commit -m "clarify API documentation"
+# Squash and merge with: "docs: cleanup and improve documentation"
+```
+
+2. **Use a single semantic commit for the batch**:
+```bash
+docs: improve documentation clarity
+
+- Fix typos in README
+- Update installation guide  
+- Clarify API examples
+```
+
+## Team Agreements
+
+To avoid confusion, we should agree on:
+
+1. **Who can commit directly to main?**
+   - Recommendation: Only for `docs:` and `chore:` commits
+   - Suggested limit: Project leads only
+
+2. **What constitutes a "hotfix"?**
+   - Production is broken
+   - Data loss or security vulnerability
+   - Users cannot complete core workflows
+
+3. **When to bundle vs. separate?**
+   - Separate: Different types of changes (feat + fix)
+   - Bundle: Multiple similar changes (several typo fixes)
+
+## Common Scenarios
+
+### "I noticed a typo while working on a feature"
+
+**Option A**: Fix it in your feature branch
+```bash
+# In your feature branch
+git commit -m "fix: correct calculation typo"
+git commit -m "feat: add new assessment task"
+# Both changes go in the same PR
+```
+
+**Option B**: Fix it separately
+```bash
+# Create a quick fix branch
+git checkout -b fix/typo-in-calculation
+git commit -m "fix: correct variable name typo"
+# Quick PR, then return to feature work
+```
+
+### "I need to update dependencies"
+```bash
+git checkout -b chore/update-dependencies
+git commit -m "chore: update lodash to 4.17.21"
+git commit -m "chore: update testing libraries"
+# PR with: "chore: update project dependencies"
+# Result: No release (chore commits don't trigger releases)
+```
+
+### "I'm refactoring code but not changing behavior"
+```bash
+git checkout -b refactor/clean-up-scoring-logic
+git commit -m "refactor: extract scoring calculation to separate function"
+git commit -m "refactor: improve variable naming"
+# PR with: "refactor: improve scoring module organization"  
+# Result: No release, but still good to review
+```
+
+## Summary: When to Use What
+
+| Scenario | Workflow | Example Commit | Release? |
+|----------|----------|----------------|----------|
+| Bug fix (user-facing) | Full workflow | `fix: correct calculation` | Patch |
+| New feature | Full workflow | `feat: add new task` | Minor |
+| Breaking change | Full workflow | `feat!: change API` | Major |
+| Documentation typo | Direct commit* | `docs: fix typo` | No |
+| Code refactoring | Full workflow | `refactor: clean up` | No |
+| Dependency update | Full workflow | `chore: update deps` | No |
+| Critical production bug | Hotfix workflow | `fix!: prevent crash` | Varies |
+
+\* Only if you have permissions; otherwise use full workflow
+
+**Golden Rule**: If you're unsure, use the full workflow. The few extra minutes spent on a PR are worth the safety and collaboration benefits.
 
 # How to take the advantage of semantic release
 
