@@ -283,8 +283,7 @@ When the PR merges to main, semantic-release:
 - Analyzes all 4 commits since last release
 - Finds: `chore` (no release), `feat` (minor), `fix` (patch), `docs` (no release)
 - **Determines: Minor release** because `feat` is the highest impact
-- Bumps version: `0.3.0` → `0.4.0`
-- Updates `experiment.html` with `version: "0.4.0"`
+- Bumps version: `0.3.0` → `0.4.0` in Release
 
 ## Different Scenarios
 
